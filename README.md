@@ -86,3 +86,7 @@ addons/      plugin godot_ai (ponte MCP com o editor, só para desenvolvimento)
 ```
 
 O documento de design completo está em [docs/GDD.md](docs/GDD.md).
+
+## Licença
+
+[MIT](LICENSE). O plugin em `addons/godot_ai` tem a sua própria licença MIT, em [addons/godot_ai/LICENSE](addons/godot_ai/LICENSE).
