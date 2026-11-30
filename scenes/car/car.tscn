@@ -1,0 +1,76 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/car/car.gd" id="1_car"]
+[ext_resource type="Script" path="res://scripts/car/wheel.gd" id="2_wheel"]
+[ext_resource type="PackedScene" path="res://assets/models/rally_car.glb" id="3_model"]
+[ext_resource type="Script" path="res://scripts/car/tire_effects.gd" id="4_fx"]
+
+[sub_resource type="BoxShape3D" id="shape_chassis"]
+size = Vector3(1.6, 0.6, 3.7)
+
+[sub_resource type="BoxShape3D" id="shape_cabin"]
+size = Vector3(1.4, 0.45, 2.4)
+
+[node name="Car" type="RigidBody3D"]
+mass = 1100.0
+script = ExtResource("1_car")
+model_scene = ExtResource("3_model")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("shape_chassis")
+
+[node name="CabinShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0.5)
+shape = SubResource("shape_cabin")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Body" type="Node3D" parent="Visual"]
+
+[node name="Wheels" type="Node3D" parent="."]
+
+[node name="WheelFL" type="Node3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.3, -1.25)
+script = ExtResource("2_wheel")
+
+[node name="SteerPivot" type="Node3D" parent="Wheels/WheelFL"]
+
+[node name="Spin" type="Node3D" parent="Wheels/WheelFL/SteerPivot"]
+
+[node name="WheelFR" type="Node3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.3, -1.25)
+script = ExtResource("2_wheel")
+is_left = false
+
+[node name="SteerPivot" type="Node3D" parent="Wheels/WheelFR"]
+
+[node name="Spin" type="Node3D" parent="Wheels/WheelFR/SteerPivot"]
+
+[node name="WheelRL" type="Node3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.3, 1.2)
+script = ExtResource("2_wheel")
+is_front = false
+grip = 0.92
+peak_slip_angle_deg = 6.5
+slide_grip = 0.58
+
+[node name="SteerPivot" type="Node3D" parent="Wheels/WheelRL"]
+
+[node name="Spin" type="Node3D" parent="Wheels/WheelRL/SteerPivot"]
+
+[node name="WheelRR" type="Node3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.3, 1.2)
+script = ExtResource("2_wheel")
+is_front = false
+is_left = false
+grip = 0.92
+peak_slip_angle_deg = 6.5
+slide_grip = 0.58
+
+[node name="SteerPivot" type="Node3D" parent="Wheels/WheelRR"]
+
+[node name="Spin" type="Node3D" parent="Wheels/WheelRR/SteerPivot"]
+
+[node name="TireEffects" type="Node3D" parent="."]
+script = ExtResource("4_fx")

@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Blender backups
+*.blend1
+
+# Gravações do Movie Maker
+*.avi
