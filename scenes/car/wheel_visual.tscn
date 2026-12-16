@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dfom1rh7og0yl"]
+
+[sub_resource type="StandardMaterial3D" id="mat_tire"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="mesh_tire"]
+material = SubResource("mat_tire")
+top_radius = 0.33
+bottom_radius = 0.33
+height = 0.24
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_rim"]
+albedo_color = Color(0.82, 0.82, 0.8, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="mesh_rim"]
+material = SubResource("mat_rim")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.25
+radial_segments = 10
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_spoke"]
+albedo_color = Color(0.95, 0.65, 0.1, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh_spoke"]
+material = SubResource("mat_spoke")
+size = Vector3(0.38, 0.27, 0.07)
+
+[node name="WheelMesh" type="Node3D" unique_id=1650452833]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Tire" type="MeshInstance3D" parent="." unique_id=45818112]
+mesh = SubResource("mesh_tire")
+
+[node name="Rim" type="MeshInstance3D" parent="." unique_id=314548510]
+mesh = SubResource("mesh_rim")
+
+[node name="Spoke" type="MeshInstance3D" parent="." unique_id=205327664]
+mesh = SubResource("mesh_spoke")
